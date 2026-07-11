@@ -1,0 +1,40 @@
+/* -----------------------------------------------------------------------------
+ * Copyright (c) 2026 Kirubakaran
+ * SPDX-License-Identifier: MIT
+ * File        : overrides.css
+ * Description : Provides targeted visual overrides for workspace components.
+ * -------------------------------------------------------------------------- */
+
+/* Keep group headers always blue, even on hover/focus/active */
+#workspace-tags-list .workspace-section:hover,
+#workspace-tags-list .workspace-section:focus,
+#workspace-tags-list .workspace-section:active,
+#workspace-xref-results .workspace-section:hover,
+#workspace-xref-results .workspace-section:focus,
+#workspace-xref-results .workspace-section:active,
+#workspace-grep-results .workspace-section:hover,
+#workspace-grep-results .workspace-section:focus,
+#workspace-grep-results .workspace-section:active {
+  background: #0b4f85 !important;
+  color: #fff !important;
+  cursor: default;
+}
+
+/* Ensure only workspace tag rows get hover */
+#workspace-tags-list li:hover {
+  background: inherit;
+}
+
+/* Keep item-only hover styling */
+#workspace-tags-list li.workspace-item:hover {
+  background: #3a3d3e;
+}
+
+/* Jump highlight — matches dashboard line-highlight standard */
+.monaco-editor .line-highlight {
+  background: rgba(79, 195, 247, 0.12);
+}
+
+.line-glyph {
+  background: #4FC3F7;
+}

@@ -1,0 +1,18 @@
+/* -----------------------------------------------------------------------------
+ * Copyright (c) 2026 Kirubakaran
+ * SPDX-License-Identifier: MIT
+ * File        : styles.css
+ * Description : Top-level CSS imports for the Kodex UI.
+ * -------------------------------------------------------------------------- */
+@import "base.css";
+@import "layout.css";
+@import "responsive.css";
+@import "tree.css";
+@import "tabs.css";
+@import "toolbar.css";
+@import "preview.css";
+@import "workspace.css";
+@import "statusbar.css";
+@import "toast.css";
+@import "scrollbars.css";
+@import "overrides.css";

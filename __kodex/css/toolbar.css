@@ -1,0 +1,130 @@
+/* -----------------------------------------------------------------------------
+ * Copyright (c) 2026 Kirubakaran
+ * SPDX-License-Identifier: MIT
+ * File        : toolbar.css
+ * Description : Provides editor toolbar layout, controls, and affordances.
+ * -------------------------------------------------------------------------- */
+
+/* Editor toolbar (top bar) */
+#editor-toolbar {
+  height: 35px;
+  /* match other headers */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* tabs left, tools right */
+  gap: 5px;
+  padding: 0 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: #1f1f1f;
+  color: #ddd;
+  overflow: hidden;
+  /* prevent toolbar from growing page width */
+}
+
+#tabs {
+  flex: 1 1 auto;
+  /* <-- allow shrink */
+  min-width: 0;
+  /* <-- critical for overflow-x to work in flex */
+}
+
+#main-tools {
+  flex: 0 0 auto;
+  display: none;
+  /* hidden by default in toolbar */
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+  align-self: center;
+}
+
+#editor-toolbar .editor-tools {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+}
+
+#main-tools span,
+#editor-toolbar>span,
+#editor-toolbar .editor-tools>span {
+  font-size: 16px;
+  color: #bbb;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  padding: 0;
+  border-radius: 2px;
+  background: transparent;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+#main-tools span:hover,
+#editor-toolbar>span:hover,
+#editor-toolbar .editor-tools>span:hover {
+  color: #fff;
+  background-color: #2a2a2a;
+}
+
+#main-tools .active,
+#editor-toolbar>span.active,
+#editor-toolbar .editor-tools>span.active {
+  color: #4FC3F7;
+}
+
+#current-file {
+  font-size: 14px;
+  line-height: 35px;
+}
+
+/* Breadcrumbs (row under toolbar) */
+#breadcrumbs {
+  height: 25px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  /* remove inter-child gap; keep container padding */
+  padding: 0 10px;
+  /* preserve end-to-end padding */
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  color: #cfcfcf;
+  font-size: 12.5px;
+}
+
+#breadcrumbs .crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  /* remove internal gap between icon/text */
+  padding: 0 1px;
+  /* reduce vertical padding to 0, keep small horizontal padding */
+  border-radius: 4px;
+  user-select: none;
+}
+
+#breadcrumbs .crumb.clickable {
+  cursor: pointer;
+}
+
+#breadcrumbs .crumb.clickable:hover {
+  background: #2a2a2a;
+}
+
+#breadcrumbs .sep {
+  opacity: .55;
+  padding: 0 4px;
+}
+
+/* small horizontal separation */
+#breadcrumbs .crumb.leaf {
+  font-weight: 600;
+  color: #eaeaea;
+}

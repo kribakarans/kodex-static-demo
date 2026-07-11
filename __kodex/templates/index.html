@@ -1,0 +1,161 @@
+<!--
+  Copyright (c) 2026 Kirubakaran
+  SPDX-License-Identifier: MIT
+  File        : index.html
+  Description : Main HTML template for the Kodex explorer.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ page_title }}</title>
+  <link rel="icon" href="{{ asset_base }}favicon.ico" type="image/png">
+
+  <!-- Set before any module script runs: api.js checks this at call time to
+       switch from live /api/v1/... HTTP calls to reading pre-generated
+       __kodex/xref/*.json instead, and editor.js checks it to load Monaco
+       from __kodex/vendor/... instead of the site root. Absent (falsy) for
+       kodex-serve's own rendering of this same template -- only kodex-static
+       passes kodex_static=True. -->
+  <script>window.KODEX_STATIC = {{ "true" if kodex_static else "false" }};</script>
+
+  <!-- Preloads -->
+  <link rel="preload" href="{{ asset_base }}css/styles.css" as="style">
+
+  <!-- Aggregated stylesheet -->
+  <link rel="stylesheet" href="{{ asset_base }}css/styles.css" />
+
+  <!-- Codicons (vendored) -->
+  <link rel="stylesheet" href="{{ asset_base }}vendor/codicons/codicon.css">
+
+  <!-- Monaco loader (vendored) -->
+  <script defer src="{{ asset_base }}vendor/monaco-editor/min/vs/loader.min.js"></script>
+
+  <!-- Markdown preview (with highlight.js, vendored) -->
+  <link rel="stylesheet" href="{{ asset_base }}vendor/highlight.js/github-dark.min.css">
+</head>
+
+<body class="vscode-theme-dark">
+  <!-- Common header spanning all panes -->
+  <div id="main-header" role="banner">
+    <div class="header-left">
+      <h3 class="header-title" id="workspace-title">{{ app_name }}</h3>
+    </div>
+    <div class="header-right">
+      <div id="main-tools">
+        <span id="nav-back" class="codicon codicon-arrow-left" title="Navigate Back (Alt+←)"></span>
+        <span id="nav-forward" class="codicon codicon-arrow-right" title="Navigate Forward (Alt+→)"></span>
+        {% if repo_url and repo_url != '#' %}
+        <span id="open-repo" class="codicon codicon-github-inverted" title="Open Repository" data-url="{{ repo_url }}"></span>
+        {% endif %}
+        <span id="clear-cache" class="codicon codicon-refresh" title="Reload"></span>
+        <span id="open-help" class="codicon codicon-question" title="Help / Usage"></span>
+        <span id="toggle-workspace-panel" class="codicon codicon-layout-sidebar" title="Toggle Workspace panel"
+          aria-pressed="true"></span>
+        <img class="header-icon" src="{{ asset_base }}icons/kodex_logo_wide_128x65.png" alt="Kodex logo">
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID SHELL: left | main | right ; statusbar spans -->
+  <div id="app" role="application" aria-label="Editor Shell">
+    <!-- Left panel (Explorer) -->
+    <div id="sidebar" aria-label="Sidebar Left">
+      <div id="sidebar-header">
+        <span class="title">XPLORER</span>
+        <div class="sidebar-actions">
+          <div class="tree-toggle-slot" aria-label="Tree expand/collapse control">
+            <span id="tree-expand-all" class="codicon codicon-expand-all tree-toggle-icon" title="Expand all folders"
+              aria-label="Expand all folders" role="button" tabindex="0"></span>
+            <span id="tree-collapse-all" class="codicon codicon-collapse-all tree-toggle-icon is-hidden"
+              title="Collapse all folders" aria-label="Collapse all folders" role="button" tabindex="-1"
+              aria-hidden="true"></span>
+          </div>
+          <span id="search-toggle" class="codicon codicon-search" title="Toggle file search"
+            aria-label="Toggle file search" role="button" tabindex="0"></span>
+        </div>
+      </div>
+      <input type="text" id="file-search" placeholder="Search files..." style="display:none;" />
+      <div id="tree-skeleton" aria-hidden="true">
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+      </div>
+      <ul id="file-tree" class="tree" role="tree" aria-label="File explorer"></ul>
+      <div id="sidebar-footer">
+        <p id="dirstats">— Directories, — Files, — KB</p>
+      </div>
+    </div>
+
+    <!-- Main area (Editor + Preview only) -->
+    <div id="main" aria-label="Editor">
+      <div id="editor-toolbar">
+        <div id="tabs"></div>
+        <div class="editor-tools">
+          <span id="editor-preview" class="codicon codicon-eye" title="Toggle Preview (MD/HTML)"></span>
+          <span id="editor-permalink" class="codicon codicon-link" title="Copy permalink to this file/line"></span>
+          <span id="editor-copy-path" class="codicon codicon-copy" title="Copy file path"></span>
+          <span id="editor-search" class="codicon codicon-search" title="Search (Ctrl+F)"></span>
+          <span id="editor-wrap" class="codicon codicon-word-wrap" title="Toggle Word Wrap (Alt+c)"></span>
+          <span id="editor-minimap" class="codicon codicon-map" title="Toggle Minimap (Alt+m)"></span>
+          <span id="editor-save" class="codicon codicon-download" title="Download file (Ctrl+s)"></span>
+          <span id="scroll-toggle" class="codicon codicon-fold" title="Scroll to bottom"></span>
+        </div>
+      </div>
+
+      <!-- Breadcrumbs -->
+      <div id="breadcrumbs" aria-label="Breadcrumbs"></div>
+
+      <!-- Editor/Preview content -->
+      <div id="content">
+        <div id="editor"></div>
+        <div id="preview">
+          <!-- Sandbox attributes for preview rendering:
+                 - allow-scripts: run highlight.js + markdown-it in preview
+                 - allow-forms/popups: support interactive content in previews
+                 Note: intentionally NOT using allow-same-origin to avoid removing sandboxing when scripts are allowed. -->
+          <iframe id="preview-frame" sandbox="allow-scripts allow-forms allow-popups">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel (Workspace) -->
+    {% include "workspace_panel.html" %}
+
+    <!-- Status bar (spans all columns) -->
+    <div id="statusbar" role="status" aria-live="polite">
+      <div id="vendor">
+        <span class="vendor-brand">Powered by <img class="vendor-logo" src="{{ asset_base }}icons/kodex_text_160x40.png" alt="Kodex"> v{{ version }}</span>
+      </div>
+      <div id="status-left"><span class="codicon codicon-file"></span> —</div>
+      <div id="status-center">Ready.</div>
+      <div id="status-right">Ln 1, Col 1 • WRAP: OFF • MINIMAP: ON</div>
+    </div>
+
+    <!-- Invisible gutters (desktop) -->
+    <div class="gutter gutter-left" role="separator" aria-orientation="vertical" aria-label="Resize left panel"
+      tabindex="0" title="Drag to resize • Double-click to reset"></div>
+    <div class="gutter gutter-right" role="separator" aria-orientation="vertical" aria-label="Resize right panel"
+      tabindex="0" title="Drag to resize • Double-click to reset"></div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="xref-toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script defer src="{{ asset_base }}vendor/highlight.js/highlight.min.js"></script>
+  <script src="{{ asset_base }}vendor/markdown-it/markdown-it.min.js"></script>
+
+  <!-- Scripts -->
+  <script type="module" src="{{ asset_base }}js/ui/layout.js"></script>
+  <script type="module" src="{{ asset_base }}js/ui/app.js"></script>
+</body>
+
+</html>

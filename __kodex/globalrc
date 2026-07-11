@@ -1,0 +1,3 @@
+# Kodex gtags configuration
+default:\
+	:skip=venv,__pycache__,node_modules,.github,.git,.idea,.vscode,__kodex,*~,*.tmp,*.swp,*.bak,*.out,*.o,*.so,*.pyc,*.pyo,*.pyd,*.class,*.jar,*.war,*.md,GTAGS,.DS_Store,GRTAGS,desktop.ini,GPATH:

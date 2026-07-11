@@ -1,0 +1,83 @@
+/* -----------------------------------------------------------------------------
+ * Copyright (c) 2026 Kirubakaran
+ * SPDX-License-Identifier: MIT
+ * File        : toast.css
+ * Description : Provides toast and inline notification presentation styles.
+ * -------------------------------------------------------------------------- */
+
+/* Toast notifications */
+#toast {
+  position: fixed;
+  right: 10px;
+  bottom: 25px;
+  transform: translateY(8px);
+  background: #1f1f1f;
+  color: #e8e8e8;
+  border: 1px solid #444;
+  padding: 8px 12px;
+  border-radius: 1px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, border-color .18s ease;
+  z-index: 9999;
+  font-size: 13px;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#toast.info {
+  border-color: #0b5fa0;
+}
+
+#toast.warn {
+  border-color: #c9a227;
+}
+
+#toast.error {
+  border-color: #a02b2b;
+}
+
+/* XREF inline toast — cursor-anchored, positioned via JS */
+#xref-toast {
+  position: fixed;
+  /* top/left set dynamically by xref-toast.js */
+  top: 0;
+  left: 0;
+  transform: translateY(4px);
+  background: #1f1f1f;
+  color: #e8e8e8;
+  border: 1px solid #444;
+  padding: 5px 10px;
+  border-radius: 1px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease, border-color .15s ease;
+  z-index: 9998;
+  font-size: 12px;
+  max-width: 340px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#xref-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#xref-toast.info {
+  border-color: #0b5fa0;
+}
+
+#xref-toast.warn {
+  border-color: #c9a227;
+}
+
+#xref-toast.error {
+  border-color: #a02b2b;
+}

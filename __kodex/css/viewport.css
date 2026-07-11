@@ -1,0 +1,139 @@
+/* -----------------------------------------------------------------------------
+ * Copyright (c) 2026 Kirubakaran
+ * SPDX-License-Identifier: MIT
+ * File        : viewport.css
+ * Description : Provides viewport-specific CSS overrides and layout rules.
+ * -------------------------------------------------------------------------- */
+/* Base grid: editor + gutter + workspace panel */
+#app {
+  display: grid;
+  grid-template-columns: 1fr var(--gutter-hit, 8px) min(var(--right-pane, 30vw), 50vw);
+  grid-template-rows: 1fr auto;
+  /* main + statusbar */
+  height: 100vh;
+  margin: 0;
+}
+
+/* Main editor container */
+#viewport-main {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Content inside editor (editor + preview) */
+#viewport-main #content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#viewport-main #editor,
+#viewport-main #preview {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Right gutter (resizable) */
+.gutter-right {
+  grid-column: 2;
+  grid-row: 1;
+  cursor: col-resize;
+  background: transparent;
+  z-index: 10;
+}
+
+.gutter-right.is-dragging {
+  background: var(--ruler-color);
+}
+
+/* Workspace panel */
+#right {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--min-right, 200px);
+  max-width: 50vw;
+  background: #1b1b1b;
+  border-left: 1px solid #333;
+}
+
+/* Status bar */
+#statusbar {
+  grid-column: 1 / span 3;
+  grid-row: 2;
+}
+
+/* === Mobile view: stack workspace panel below editor === */
+@media (max-width: 768px) {
+  #app {
+    grid-template-columns: 1fr;
+    /* single column */
+    grid-template-rows: 1fr auto auto;
+    /* editor | workspace panel | statusbar */
+  }
+
+  #viewport-main {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    /* editor spans full width */
+  }
+
+  .gutter-right {
+    display: none;
+  }
+
+  #right {
+    grid-row: 2;
+    max-width: 100%;
+    min-width: 100%;
+    border-left: none;
+    border-top: 1px solid #333;
+  }
+
+  #statusbar {
+    grid-row: 3;
+  }
+}
+
+/* === Workspace panel auto-hide (no symbols) === */
+body.workspace-hidden-auto #right,
+body.workspace-hidden-auto .gutter-right {
+  display: none !important;
+}
+
+body.workspace-hidden-auto #app {
+  grid-template-columns: 1fr !important;
+}
+
+body.workspace-hidden-auto #viewport-main {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* === Workspace panel user-hide (manual toggle) === */
+body.workspace-hidden-user #right,
+body.workspace-hidden-user .gutter-right {
+  display: none !important;
+}
+
+body.workspace-hidden-user #app {
+  grid-template-columns: 1fr !important;
+}
+
+body.workspace-hidden-user #viewport-main {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* === Hide toggle button when no symbols === */
+#editor-toolbar #toggle-workspace-panel.toggle-hidden {
+  display: none !important;
+}

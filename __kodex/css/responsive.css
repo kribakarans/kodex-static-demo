@@ -1,0 +1,73 @@
+/* -----------------------------------------------------------------------------
+ * Copyright (c) 2026 Kirubakaran
+ * SPDX-License-Identifier: MIT
+ * File        : responsive.css
+ * Description : Provides responsive breakpoints and mobile layout adjustments.
+ * -------------------------------------------------------------------------- */
+
+/*
+  Handles workspace panel toggle (desktop + viewport)
+  Mobile: collapse into tree-only view
+*/
+
+/* Mobile view: only show file tree === */
+@media (max-width: 768px) {
+
+  /* Adapt main header for mobile */
+  #main-header {
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  .header-title {
+    font-size: 18px;
+  }
+
+  /* Hide editor tools in main header on mobile */
+  #main-header #main-tools {
+    display: none;
+  }
+
+  /* Show editor tools in toolbar on mobile */
+  #editor-toolbar #main-tools {
+    display: flex;
+    gap: 2px;
+  }
+
+  #editor-toolbar #main-tools span {
+    font-size: 14px;
+    width: 18px;
+    padding: 1px;
+  }
+
+  /* Hide less critical tools on small screens */
+  #editor-toolbar #editor-minimap,
+  #editor-toolbar #editor-wrap,
+  #editor-toolbar #editor-permalink {
+    display: none;
+  }
+
+  #app {
+    display: block;
+    /* collapse grid → stack */
+    width: 100%;
+    height: calc(100vh - 40px);
+    /* subtract mobile header height */
+  }
+
+  #main,
+  #right,
+  #statusbar,
+  .gutter {
+    display: none !important;
+  }
+
+  /* Sidebar takes full screen */
+  #sidebar {
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0 auto;
+    height: 100%;
+    border-right: none;
+  }
+}

@@ -1,0 +1,103 @@
+<!--
+  Copyright (c) 2026 Kirubakaran
+  SPDX-License-Identifier: MIT
+  File        : viewport.html
+  Description : Standalone single-file viewport page (opened via ctrl-click
+                 / new-tab from the main explorer).
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=0.85, minimum-scale=0.5, maximum-scale=3, user-scalable=yes" />
+  <title>Kodex Viewport</title>
+  <link rel="icon" href="{{ asset_base }}favicon.ico" type="image/png">
+
+  <!-- Set before any module script runs -- see index.html's own comment for
+       what this switches (api.js's live-vs-static data source, and editor.js's
+       Monaco vendor path). Absent (falsy) for kodex-serve's own rendering of
+       this same template -- only kodex-static passes kodex_static=True. -->
+  <script>window.KODEX_STATIC = {{ "true" if kodex_static else "false" }};</script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ asset_base }}css/styles.css" />
+  <link rel="stylesheet" href="{{ asset_base }}css/viewport.css" />
+
+  <!-- Codicons (vendored) -->
+  <link rel="stylesheet" href="{{ asset_base }}vendor/codicons/codicon.css">
+
+  <!-- Markdown/Highlight (vendored) -->
+  <link rel="stylesheet" href="{{ asset_base }}vendor/highlight.js/github-dark.min.css">
+  <script src="{{ asset_base }}vendor/highlight.js/highlight.min.js"></script>
+  <script src="{{ asset_base }}vendor/markdown-it/markdown-it.min.js"></script>
+
+  <!-- Monaco (vendored) -->
+  <script src="{{ asset_base }}vendor/monaco-editor/min/vs/loader.min.js"></script>
+</head>
+
+<body class="vscode-theme-dark viewport-app">
+  <div id="app" role="application" aria-label="Viewport Shell">
+
+    <!-- Editor/Preview area -->
+    <div id="viewport-main" aria-label="Editor">
+
+      <!-- Toolbar -->
+      <div id="editor-toolbar">
+        <div id="tabs"></div>
+        <span id="nav-back" class="codicon codicon-arrow-left" title="Navigate Back (Alt+←)"></span>
+        <span id="nav-forward" class="codicon codicon-arrow-right" title="Navigate Forward (Alt+→)"></span>
+        <div class="editor-tools">
+          <span id="editor-preview" class="codicon codicon-eye" title="Toggle Preview (MD/HTML)"></span>
+          <span id="editor-permalink" class="codicon codicon-link" title="Copy permalink"></span>
+          <span id="editor-copy-path" class="codicon codicon-copy" title="Copy file path"></span>
+          <span id="editor-search" class="codicon codicon-search" title="Search (Ctrl+F)"></span>
+          <span id="editor-wrap" class="codicon codicon-word-wrap" title="Toggle Word Wrap (Alt+c)"></span>
+          <span id="editor-minimap" class="codicon codicon-map" title="Toggle Minimap (Alt+m)"></span>
+          <span id="editor-save" class="codicon codicon-download" title="Download file (Ctrl+s)"></span>
+          <span id="scroll-toggle" class="codicon codicon-fold" title="Scroll to bottom"></span>
+        </div>
+        <span id="toggle-workspace-panel" class="codicon codicon-layout-sidebar-right"
+          title="Hide Workspace panel"></span>
+      </div>
+
+      <!-- Breadcrumbs -->
+      <div id="breadcrumbs" aria-label="Breadcrumbs"></div>
+
+      <!-- Editor/Preview -->
+      <div id="content">
+        <div id="editor"></div>
+        <div id="preview">
+          <iframe id="preview-frame" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right gutter (resizable) -->
+    <div class="gutter-right" role="separator" aria-orientation="vertical" tabindex="0"></div>
+
+    <!-- Right workspace panel -->
+    {% include "workspace_panel.html" %}
+
+    <!-- Status bar -->
+    <div id="statusbar" role="status" aria-live="polite">
+      <div id="vendor">
+        <span class="vendor-brand">Powered by <img class="vendor-logo" src="{{ asset_base }}icons/kodex_text_160x40.png" alt="Kodex"> v{{ version }}</span>
+      </div>
+      <div id="status-left"><span class="codicon codicon-file"></span> —</div>
+      <div id="status-center">Ready.</div>
+      <div id="status-right">Ln 1, Col 1 • WRAP: OFF • MINIMAP: ON</div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="xref-toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="{{ asset_base }}js/ui/layout.js"></script>
+  <script type="module" src="{{ asset_base }}js/ui/viewport.js"></script>
+</body>
+
+</html>
